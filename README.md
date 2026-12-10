@@ -92,3 +92,5 @@ Repository: https://github.com/zza070952-collab/Sciatica-Neuroaxis-Genetics
 See `CITATION.cff` and cite the original resource/software papers. No archival DOI has been minted. No author email is invented.
 
 License decision pending: see `LICENSE_PENDING.md`. Public visibility by itself does not grant an MIT/Apache/GPL reuse license. A formal versioned release awaits the author's explicit license decision.
+
+See [post-nomination computational replay](docs/integration_runbook.md) and [method/figure map](docs/integration_method_figure_map.md).

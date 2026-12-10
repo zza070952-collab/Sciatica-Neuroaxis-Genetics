@@ -1,0 +1,21 @@
+{
+  "font.family": "DejaVu Sans",
+  "font.size": 7.2,
+  "axes.labelsize": 7.2,
+  "axes.titlesize": 8,
+  "xtick.labelsize": 6.5,
+  "ytick.labelsize": 6.5,
+  "legend.fontsize": 6.4,
+  "axes.spines.top": false,
+  "axes.spines.right": false,
+  "axes.linewidth": 0.55,
+  "legend.frameon": false,
+  "svg.fonttype": "none",
+  "svg.hashsalt": "20261210",
+  "pdf.fonttype": 42,
+  "text.color": "#263740",
+  "axes.labelcolor": "#263740",
+  "axes.edgecolor": "#697680",
+  "xtick.color": "#263740",
+  "ytick.color": "#263740"
+}

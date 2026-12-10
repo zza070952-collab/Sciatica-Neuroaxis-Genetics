@@ -1,0 +1,31 @@
+software	version_or_commit	evidence
+MAGMA	1.10	atlas/provenance/software_versions.tsv
+scDRS	1.0.4 / upstream commit 644a5c7900d3c8d84c068725b47dd81e0db22ffb	atlas/provenance/software_versions.tsv
+CELLEX	1.2.2 / 119c7ca0958bc6fa601aad9f38fef99d3db3dce2	atlas/provenance/software_versions.tsv
+CELLECT	f0ae5c3f8ea668f7138c324d7f8ffbb2e764eb5c	atlas/provenance/software_versions.tsv
+CELLECT LDSC	d869cfd1e9fe1abc03b65c00b8a672bd530d0617	atlas/provenance/software_versions.tsv
+BEDTools	2.27.1	atlas/provenance/software_versions.tsv
+BEDOPS	2.4.42	atlas/provenance/software_versions.tsv
+scanpy (scDRS)	1.11.5	atlas/provenance/software_versions.tsv
+cNMF	1.7.1	atlas/provenance/software_versions.tsv
+coloc	5.2.3	cis/software_versions.tsv
+susieR	0.14.2	cis/software_versions.tsv
+MatrixEQTL	2.4	cis/software_versions.tsv
+SMR	1.4.3 Linux	cis/software_versions.tsv
+tabix	1.24	cis/software_versions.tsv
+UCSC bigBedToBed	release v385 Linux	cis/software_versions.tsv
+data.table	1.17.8	cis/software_versions.tsv
+org.Rn.eg.db	3.17.0	core/annotation_versions.tsv
+GO.db	3.17.0	core/annotation_versions.tsv
+reactome.db	1.84.0	core/annotation_versions.tsv
+fgsea	1.26.0	core/annotation_versions.tsv
+DESeq2	1.40.2	core/R_sessionInfo.txt
+edgeR	3.42.4	core/R_sessionInfo.txt
+limma	3.56.2	core/R_sessionInfo.txt
+R	R version 4.3.1 (2023-06-16)	core/R_sessionInfo.txt
+public computational repository	3bf30f0f50da723528f0891e8bf437518dea3df8	commands.log; compared origin HEAD and local clean checkout
+oligoClasses	1.62.0	core/CEL_sources_used.tsv: a8b65ae2a5e513a881df010c568bf0363652c3fd9fb3f1e7722d9f3e052ee444
+oligo	1.64.1	core/CEL_sources_used.tsv: 32aca1320676547d35124780278029bd045ef9069c7cafd4d8b4a30a0134423f
+pd.clariom.s.rat	3.14.1	core/CEL_sources_used.tsv: 040c7a3a1175a362c7e56f2eb47a45eb786e9507021598cabf720fce6edca0af
+PoPS	f3fcb2443771e48e12800abf630e4103889b56cc	external/software_identity.json
+ma-focus	f3a38fd70e7fa3f3c43a05c641201fdc45f1ab46	external/software_identity.json

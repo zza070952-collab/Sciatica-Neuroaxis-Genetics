@@ -1,0 +1,8 @@
+slot	meaning
+PROJECT_ROOT	Local reconstruction of the project tree
+CONDA_ROOT	User-owned Conda installation containing the specified environments
+REFERENCE_ROOT	Licensed/authorized liftover chain and PoPS reference (with original basenames)
+SHARED_ENVS	Additional environments for FOCUS
+ATLAS_REFERENCE_ROOT	Authorized secondary atlas H5AD and barcode crosswalk working directory
+LDSC_REFERENCE_ROOT	Public baseline LD reference directory
+AUXILIARY_REFERENCE_ROOT	Additional public resources acquired using the data manifest

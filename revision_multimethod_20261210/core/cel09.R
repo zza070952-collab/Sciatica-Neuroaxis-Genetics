@@ -1,0 +1,13 @@
+options(timeout=150,mc.cores=1,Ncpus=1,repos=c(CRAN='https://cloud.r-project.org'))
+lib=normalizePath(Sys.getenv('CEL_LIB','Rlib'),mustWork=FALSE);dir.create(lib,showWarnings=FALSE);.libPaths(c(lib,.libPaths()));print(BiocManager::version());print(.libPaths())
+if(!requireNamespace('pd.clariom.s.rat',quietly=TRUE))BiocManager::install(c('oligo','pd.clariom.s.rat'),lib=lib,ask=FALSE,update=FALSE,Ncpus=1)
+stopifnot(requireNamespace('pd.clariom.s.rat'),requireNamespace('oligo'));library(oligo);library(limma)
+p='M09/CEL';dir.create(p,showWarnings=FALSE);allmembers=untar('inputs/GSE145222_RAW.tar',list=TRUE);ff=grep('[.]cel([.]gz)?$',allmembers,ignore.case=TRUE,value=TRUE);stopifnot(length(ff)==9,all(!grepl('/|[.][.]',ff)));untar('inputs/GSE145222_RAW.tar',files=ff,exdir=p)
+files=list.files(p,pattern='CEL([.]gz)?$',ignore.case=TRUE,full.names=TRUE);ds=read.celfiles(files,pkgname='pd.clariom.s.rat');print(class(ds));es=oligo::rma(ds);m=exprs(es);cat('platform feature labels:',head(rownames(m)),'\n');sam=sub('^(GSM[0-9]+).*','\\1',basename(files));des=read.delim('M09/prepared/GSE145222_design.tsv');i=match(sam,des$sample);stopifnot(!anyNA(i),length(unique(i))==9)
+g=as.integer(tolower(des$case[i])=='true');m=m[apply(m,1,var)>0,,drop=FALSE];z=eBayes(lmFit(m,model.matrix(~g)));r=topTable(z,coef=2,number=Inf,sort.by='none');r$feature=rownames(r);con=gzfile(file.path(p,'CEL_RMA_limma_all.tsv.gz'),'wt');write.table(r,con,sep='\t',quote=FALSE,row.names=FALSE);close(con);id='TC1800001556.rn.2';stopifnot(id%in%r$feature);print(r[id,]);write.table(r[id,],file.path(p,'CEL_RMA_TXNL1.tsv'),sep='\t',quote=FALSE,row.names=FALSE);capture.output(sessionInfo(),file=file.path(p,'session.txt'))
+se=z$stdev.unscaled[,2]*sqrt(z$s2.post);b=z$coefficients[,2];crit=qt(.975,z$df.total);pp=z$p.value[,2]
+fd=data.frame(feature=rownames(m),effect=b,se=se,lo=b-crit*se,hi=b+crit*se,p=pp,q=p.adjust(pp,'BH'),stat=z$t[,2],mean_expression=rowMeans(m),contrast='GSE145222_CEL',method='limma_raw_CEL_platform_RMA',n_case=sum(g),n_control=sum(1-g))
+con=gzfile('M09/formal/GSE145222_CEL_DE.tsv.gz','wt');write.table(fd,con,sep='\t',quote=FALSE,row.names=FALSE);close(con)
+file.copy('M09/prepared/GSE145222_annotation.tsv.gz','M09/prepared/GSE145222_CEL_annotation.tsv.gz',overwrite=TRUE)
+l=list();for(j in seq_along(g)){mm=m[apply(m[,-j],1,var)>0,-j];zz=eBayes(lmFit(mm,model.matrix(~g[-j])));pp=zz$p.value[,2];ss=zz$stdev.unscaled[,2]*sqrt(zz$s2.post);cc=qt(.975,zz$df.total);ii=match(id,rownames(mm));bb=zz$coefficients[ii,2];l[[j]]=data.frame(omit=sam[j],feature=id,effect=bb,se=ss[ii],lo=bb-cc[ii]*ss[ii],hi=bb+cc[ii]*ss[ii],p=pp[ii],q=p.adjust(pp,'BH')[ii])}
+write.table(do.call(rbind,l),file.path(p,'CEL_RMA_LOO.tsv'),sep='\t',quote=FALSE,row.names=FALSE)

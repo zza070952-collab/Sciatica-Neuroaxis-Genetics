@@ -1,0 +1,7 @@
+library(data.table);m=fread("results/drg_lift.tsv");x=fread(cmd="gzip -cd results/full_cis_reconstructed.tsv.gz")[gene=="TXNL1"];g=fread(cmd="gzip -cd inputs/regional_gwas.tsv.gz")
+dup=function(x)duplicated(x)|duplicated(x,fromLast=T)
+cat("QTL reference category",table(x$position_source)," & example names ",names(table(x$position_source)),"\n")
+cat("QTL reference allele counts ",table(x$public_ref,useNA="always")[1:6]," valid rsid",sum(grepl("^rs[0-9]+$",x$rsid))," duplicate pos",sum(dup(x$pos37)),"duplicate ids",sum(dup(x$rsid)),"\n")
+tagged=merge(x,m,by="pos37");cat("merged lift",nrow(tagged),"range",range(tagged$pos38),"\n");print(head(tagged[,.(rsid,pos37,pos38,public_ref,public_alt,position_source)],3));print(head(g[,.(rsid,position,ref,effect_allele)],3))
+g[,pos38:=position];p=merge(tagged,g,by=c("rsid"));cat("by rsid",nrow(p)," by pos too",sum(p$pos38.x==p$pos38.y)," exact allele",sum(p$public_ref==p$ref&p$public_alt==p$effect_allele)," posdiff mostly",head(sort(table(p$pos38.x-p$pos38.y),decreasing=TRUE)),names(head(sort(table(p$pos38.x-p$pos38.y),decreasing=TRUE))),"\n")
+print(table(x$compound_ref_pair_matches_1000G,useNA="always"))

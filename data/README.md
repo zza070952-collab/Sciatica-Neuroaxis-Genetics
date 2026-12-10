@@ -17,3 +17,5 @@ Do not commit input data. Official acquisition URLs are in `../manifests/data_ma
 - Author computational Source Data: `data/computational_source_data/Source_Data_Figure1.xlsx` through `Source_Data_Figure6.xlsx`, using original sheet names. Full computational TSVs: `data/computational_source_tables/`.
 
 Third-party matrices, weights, LD references and raw GWAS are not redistributed here. Accession access is not a substitute for preserving the exact release and checksums.
+
+Integration data access routes and available file checksums: [resource manifest](../manifests/integration_data_manifest.tsv). No new raw data have been deposited here.

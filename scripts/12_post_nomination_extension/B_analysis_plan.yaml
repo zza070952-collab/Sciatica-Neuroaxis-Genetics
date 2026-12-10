@@ -1,0 +1,25 @@
+plan_version: 1
+design: exploratory post-nomination extension; no change to candidate selection
+primary: GSE168243
+fallback: GSE249746 only on technical/input failure, never on P values
+primary_annotation: frozen Phase 3 broad cluster marker assignments unless original author per-barcode subtypes are verifiably linked before association tests
+study_reference: Nguyen et al. 10.7554/eLife.71752 (GEO has six count CSVs; SeqSeek page did not resolve; no verified one-to-one original subtype label table obtained)
+reference_sampling: adult DRG NeuN-enriched rather than unbiased tissue composition
+counts: H5AD counts layer integer; verify against six official CSV files, not raw.X or HVG matrix
+cell_qc: use original cells with genes >=200 and mitochondrial counts <=20 percent
+preparations: use corrected production mapping; join hDRG3 and hDRG5 before cell threshold or donor averaging
+min_nuclei_per_donor_class: 20
+min_independent_donors_per_class: 3
+min_eligible_sensory_classes: 2
+classes: all annotated classes including non-neuronal, same gate
+input_features: exact one-to-one GEO/H5AD symbol to MAGMA NCBI37.3 Entrez using annotation file; no guessed aliases or association-based selection
+average: natural log1p after cellwise CP10000; include zeros; donor mean first, then equal-weight donor mean per class, then unweighted mean across eligible classes
+universe: all tested MAGMA genes present; exclude ambiguous/unmapped, all unexpressed and invariant across eligible classes
+minimum_coverage: at least 8000 genes and at least 60 percent of full primary MAGMA genes.out
+phenotype: FinnGen DF13 M13_SCIATICA; structural comparator M13_LUMBAR_PROLAPSE
+model: official MAGMA v1.10 gene-covar; one target per model to avoid joint fitting; fixed Average, default technical covariates and gene correlations
+test: direction-covar=greater condition-hide=Average
+adjust: BH across all eligible classes within each trait and analysis, q<0.05; also report Bonferroni adjusted P
+sensitivity: same profiles for existing noMHC and LDH genes.raw; LODO if any eligible donor-vs-other-donors gene-profile Spearman rho <0.80 or donor-cell count share >0.60 in any eligible class
+LODO: for a triggered diagnostic, omit each donor in turn; retain classes/common firms of genes if at least two other eligible donors remain; descriptive stability only, no independent replication
+boundary: class-relative expression association across GWAS genes, not a gene-specific eQTL, clinical case-control comparison, population-wide tissue estimate or causal evidence
